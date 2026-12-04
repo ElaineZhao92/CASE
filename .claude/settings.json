@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "defaultMode": "bypassPermissions",
+    "deny": [
+      "Bash(kill:*)",
+      "Bash(pkill:*)",
+      "Bash(killall:*)"
+    ]
+  }
+}

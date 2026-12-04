@@ -11,7 +11,7 @@
 
 
 <p align="center">
-  <a href="#"><b>Yilei Zhao</b></a><sup>1</sup> ·
+  <a href="https://elainezhao92.github.io/"><b>Yilei Zhao</b></a><sup>1</sup> ·
   <a href="#"><b>Wentao Zhang</b></a><sup>1</sup> ·
   <a href="#"><b>Xuan Wang</b></a><sup>1</sup> ·
   <a href="#"><b>Lei Xiao</b></a><sup>2</sup> ·
@@ -29,11 +29,18 @@
   <!-- <a href="https://arxiv.org/abs/2511.13248">
     <img src="https://img.shields.io/badge/arXiv-2511.13248-b31b1b.svg" alt="arXiv">
   </a> -->
+  <a href="https://elainezhao92.github.io/CASE/">
+    <img src="https://img.shields.io/badge/🌐%20Webpage-CASE-blue" alt="Webpage">
+  </a>
   <a href="https://huggingface.co/ElaineZhao/CASE">
   <img src="https://img.shields.io/badge/🤗%20Hugging%20Face-Model-yellow" alt="Hugging Face Model">
 </a>
   <img src="https://img.shields.io/badge/Python-3.11-blue.svg" alt="Python">
   <img src="https://img.shields.io/badge/Task-LLM%20Post Training-green.svg" alt="Task">
+</p>
+
+<p align="center">
+  <a href="README.md">English</a> &middot; <a href="README.zh-CN.md">简体中文</a>
 </p>
 
 
@@ -58,11 +65,11 @@ In **CASE**, the teacher guides the student's practice across successive rounds 
 ### 3. Empirical Results
 
 
-With *Qwen-3.5-9B* as the student and *GPT-5.6 Sol, Claude Opus-5, Kimi-K3* as the teacher, CASE improved pass@1 on all **nine** out-of-domain benchmarks in Table 5. The mean gain over the base student was 7.64%. These code, math, and finance benchmarks were held outside the curriculum loop.
+With *Qwen-3.5-9B* as the student and *GPT-5.6 Sol, Claude Opus-5, Kimi-K3* as the teacher, CASE improved pass@1 on all **nine** out-of-domain benchmarks. The mean gain over the base student was 7.64%. These code, math, and finance benchmarks were held outside the curriculum loop.
 
 [![Empirical results of CASE.](assets/exp%20results.png)](assets/exp%20results.png)
 
-Scores are pass@1 (%). The paper also compares teacher models in Table 3 and isolates the effects of task selection and targeted generation in Table 4.
+Scores are pass@1 (%). The paper also compares teacher models and isolates the effects of task selection and targeted generation.
 
 
 
@@ -98,7 +105,7 @@ Prepared datasets, model weights, and experiment artifacts go under `workdir/`, 
 
 Run the following from the repository root on a CUDA-capable Linux server.
 
-**5.1 Set up the training environment.**
+**5.1 Set up the training environment**
 
 Install compatible PyTorch, vLLM, Transformers, and FlashAttention builds for your GPU and CUDA environment.
 
@@ -110,7 +117,7 @@ python -m pip install --no-deps -e ./verl
 python -m pip install flash-attn --no-build-isolation
 ```
 
-**5.2 Download the student model.**
+**5.2 Download the student model**
 
 ```bash
 hf download Qwen/Qwen3.5-9B \
@@ -118,7 +125,7 @@ hf download Qwen/Qwen3.5-9B \
 printf '%s\n' "$PWD/workdir/verl_data/Qwen3.5-9B" > workdir/verl_data/model_path.txt
 ```
 
-**5.3 Prepare the datasets.**
+**5.3 Prepare the datasets**
 
 Use APPS for training and APPS test, LiveCodeBench `release_v6`, and BigCodeBench for model selection. Convert each split to one problem per row with the columns `id`, `source`, `difficulty`, `prompt`, `test_type`, and `test_json`, following the schema in [convert_datasets.py](src/verl/convert_datasets.py).
 
@@ -132,7 +139,7 @@ workdir/datasets/
 └── bcb_test.parquet
 ```
 
-**5.4 Configure runtime environments and interpreter paths.**
+**5.4 Configure runtime environments and interpreter paths**
 
 Replace `path_to_python_env` in `src/verl/run_round_mix.sh` (`VERL_PY`) and `src/verl/run_grpo.sh` (`PYBIN`) with the absolute path to your environment's Python. Check other scripts for `path_to_` placeholders before using them.
 
@@ -143,7 +150,7 @@ bash src/setup_bcb_env.sh
 export BCB_PYTHON="$(conda info --base)/envs/bcb/bin/python"
 ```
 
-**5.5 Configure a teacher backend.**
+**5.5 Configure a teacher backend**
 
 For example, add the following to a local, untracked `.env` file, replacing the key:
 
@@ -161,7 +168,7 @@ conda run -n claude_sdk python -m pip install claude-agent-sdk
 
 ### 6. Run Scripts
 
-**6.1 Launch Round 0.**
+**6.1 Launch Round 0**
 
 The following is *GPT-5.6 sol* as teacher example. Adjust the GPU IDs and batch size for your server:
 
@@ -178,7 +185,7 @@ bash src/verl/run_round_mix.sh case_sol 0 \
   > logs/case_sol_r00.log 2>&1
 ```
 
-**6.2 Start the teacher loop.**
+**6.2 Start the teacher loop**
 
 We recommend a dedicated tmux session to run Claude Code from the `claude_sdk` environment and monitor the whole experiment. Run the following from the repository root. The project skill `.claude/skills/teacher/` is required for `/teacher` and must be added to the current checkout.
 
