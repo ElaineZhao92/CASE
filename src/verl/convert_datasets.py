@@ -93,7 +93,7 @@ def conv_lcb(json_path=None):
         print(f"[lcb] loading {len(problems)} problems from {json_path}", flush=True)
     else:
         ds = load_dataset("livecodebench/code_generation_lite", split="test",
-                          trust_remote_code=True, version_tag="release_v5")
+                          trust_remote_code=True, version_tag="release_v6")
         problems = list(ds)
         print(f"[lcb] loaded {len(problems)} problems from HuggingFace", flush=True)
 
@@ -169,7 +169,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", nargs="*", default=["apps", "lcb", "bcb"])
     ap.add_argument("--lcb-json", default="",
-                    help="Path to local lcb_code_generation_lite_v5.json; "
+                    help="Path to local lcb_code_generation_lite_v6.json; "
                          "skips HuggingFace download when provided")
     a = ap.parse_args()
     if "apps" in a.only: conv_apps()

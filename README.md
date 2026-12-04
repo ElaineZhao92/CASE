@@ -25,15 +25,14 @@
   <sup>*</sup>Corresponding author
 </p>
 
-!!!!!待修改
 <p align="center">
   <!-- <a href="https://arxiv.org/abs/2511.13248">
     <img src="https://img.shields.io/badge/arXiv-2511.13248-b31b1b.svg" alt="arXiv">
   </a> -->
-  <!-- <a href="https://huggingface.co/datasets/fyzzzzzz/PrivScreen"> -->
-    <!-- <img src="https://img.shields.io/badge/Dataset-PrivScreen-yellow.svg" alt="PrivScreen Dataset"> -->
-  </a>
-  <img src="https://img.shields.io/badge/Python-3.10-blue.svg" alt="Python">
+  <a href="https://huggingface.co/ElaineZhao/CASE">
+  <img src="https://img.shields.io/badge/🤗%20Hugging%20Face-Model-yellow" alt="Hugging Face Model">
+</a>
+  <img src="https://img.shields.io/badge/Python-3.11-blue.svg" alt="Python">
   <img src="https://img.shields.io/badge/Task-LLM%20Post Training-green.svg" alt="Task">
 </p>
 
