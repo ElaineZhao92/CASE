@@ -1,0 +1,63 @@
+{
+  "source_pdf": "2612.06757v1.pdf",
+  "source_sha256": "03a759c78be62e5e1090a72d844e6f857427567e282eb6c8e4385ba966bbad68",
+  "status": "PDF screenshot crops for review; replace with higher-resolution figures at the same paths.",
+  "rendering": "pdftoppm at 216 DPI (3 pixels per PDF point); crop coordinates use top-left origin.",
+  "figures": [
+    {
+      "file": "strategy-filtering.png",
+      "source": "Figure 3",
+      "pdf_page": 6,
+      "crop_points_xywh": [
+        54,
+        64,
+        490,
+        90
+      ],
+      "dimensions_px": [
+        1470,
+        270
+      ]
+    },
+    {
+      "file": "strategy-training-dynamics.png",
+      "source": "Figure 5",
+      "pdf_page": 6,
+      "crop_points_xywh": [
+        54,
+        316,
+        490,
+        102
+      ],
+      "dimensions_px": [
+        1470,
+        306
+      ]
+    },
+    {
+      "file": "strategy-generation-ablation.png",
+      "source": "Table 4 (including caption and footnotes)",
+      "pdf_page": 8,
+      "crop_points_xywh": [
+        54,
+        64,
+        490,
+        167
+      ],
+      "dimensions_px": [
+        1470,
+        501
+      ]
+    }
+  ],
+  "analysis_sources": {
+    "filtering_rules": "Section 5.2 RQ1, pp.6–7; Figure 3",
+    "pool_sizes": "Table 2 / Figure 4, p.6",
+    "training_dynamics": "Figure 5, p.6; RQ1 discussion, p.7",
+    "generation_ablation": "Section 5.2 RQ2, pp.7–8; Table 4, p.8"
+  },
+  "review_notes": [
+    "The PDF reports CASE APPS as 68.76 in Table 4 and 68.75 in Table 3. The screenshot preserves Table 4 as printed; the existing main HTML results table is unchanged.",
+    "The analysis uses selected benchmark comparisons and includes the MATH500 counterexample; it does not claim statistically significant or uniform gains."
+  ]
+}

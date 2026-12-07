@@ -3,37 +3,512 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="CASE project website — GitHub Pages test page.">
-    <title>CASE — Project Website</title>
-    <style>
-      :root { color-scheme: light; }
-      * { box-sizing: border-box; }
-      body {
-        margin: 0;
-        min-height: 100vh;
-        display: grid;
-        place-items: center;
-        padding: 2rem;
-        background: #f5f7fb;
-        color: #17213b;
-        font: 1rem/1.7 system-ui, sans-serif;
-      }
-      main { width: 100%; max-width: 44rem; }
-      .label { color: #455a92; font-size: 0.875rem; letter-spacing: 0.12em; }
-      h1 { margin: 0.5rem 0; font-size: clamp(3rem, 12vw, 5rem); line-height: 1.1; }
-      h2 { margin: 1.5rem 0; font-size: clamp(1.35rem, 4vw, 2rem); line-height: 1.4; font-weight: 500; }
-      p { color: #4e5c76; }
-      a { color: #254cbb; text-underline-offset: 0.2em; }
-      a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
-    </style>
+    <meta name="description" content="CASE: Learning at and Beyond the Competence Boundary for On-Policy Post-Training. Explore the method, adaptive teacher–student workflow, and results across code, math, and finance.">
+    <meta name="theme-color" content="#6554c0">
+    <title>CASE | Learning at and Beyond the Competence Boundary</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="results.js" defer></script>
+    <script src="image-viewer.js" defer></script>
+    <script src="citation.js" defer></script>
   </head>
   <body>
-    <main>
-      <p class="label">PROJECT WEBSITE · TEST PAGE</p>
-      <h1>CASE</h1>
-      <h2>Learning at and Beyond the Competence Boundary for On-Policy Post-Training</h2>
-      <p>This is a minimal test page for GitHub Pages. More project content will be added here.</p>
-      <a href="https://github.com/ElaineZhao92/CASE">View the repository</a>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <nav class="nav container" aria-label="Main navigation">
+        <a class="wordmark" href="#top" aria-label="CASE home">CASE<span aria-hidden="true">.</span></a>
+        <div class="nav-links">
+          <a href="#motivation">Motivation</a>
+          <a href="#method">Method</a>
+          <a href="#results">Results</a>
+          <a href="#resources">Resources</a>
+          <a href="#citation">Citation</a>
+        </div>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hero container" id="top" aria-labelledby="project-title">
+        <p class="eyebrow">Adaptive on-policy post-training</p>
+        <p class="project-name">CASE</p>
+        <h1 id="project-title">Learning at and Beyond the<br class="desktop-break"> <span>Competence Boundary</span><br class="desktop-break"> for On-Policy Post-Training</h1>
+        <p class="authors">
+          <a href="https://elainezhao92.github.io/">Yilei Zhao</a><sup>1</sup><span class="separator">·</span>
+          Wentao Zhang<sup>1</sup><span class="separator">·</span>
+          Xuan Wang<sup>1</sup><span class="separator">·</span>
+          Lei Xiao<sup>2</sup><span class="separator">·</span>
+          Wei Yang Bryan Lim<sup>1,*</sup>
+        </p>
+        <p class="affiliations"><span><sup>1</sup> Nanyang Technological University</span><span><sup>2</sup> Alibaba Group</span></p>
+        <p class="corresponding">* Corresponding author</p>
+        <div class="actions">
+          <a class="button primary" href="https://arxiv.org/pdf/2612.06757">Paper</a>
+          <a class="button" href="https://github.com/ElaineZhao92/CASE">GitHub repository</a>
+          <a class="button" href="https://huggingface.co/ElaineZhao/CASE">Hugging Face model</a>
+        </div>
+      </section>
+      <section class="section container" id="motivation" aria-labelledby="motivation-title">
+        <div class="section-heading">
+          <p class="eyebrow">The motivation</p>
+          <h2 id="motivation-title">Where does a student learn best?</h2>
+          <p>GRPO's group-relative advantages vanish when every rollout for a task either passes or fails. Tasks with mixed outcomes reveal the student's <strong>empirical competence boundary</strong>, where successful and unsuccessful responses provide an informative learning signal.</p>
+        </div>
+        <div class="boundary-grid">
+          <article class="boundary mastered"><p class="category">All-pass tasks</p><h3>Already within reach</h3><p>Every sampled response succeeds. These tasks provide no group-relative advantage signal.</p></article>
+          <article class="boundary frontier"><p class="category">Mixed-outcome tasks</p><h3>At the boundary</h3><p>Some responses succeed and others fail. This contrast identifies informative tasks for training.</p></article>
+          <article class="boundary beyond"><p class="category">Persistent failures</p><h3>Beyond the boundary</h3><p>Recurring validation failures reveal gaps that guide the teacher's targeted task generation.</p></article>
+        </div>
+        <figure>
+          <a class="figure-link" href="../assets/motivation.png" aria-label="Open the competence boundary diagram at full resolution"><img src="../assets/motivation.png" width="5995" height="1576" loading="lazy" decoding="async" alt="The empirical competence boundary separates all-pass tasks from all-fail tasks. Mixed-outcome tasks support boundary selection, while persistent failures guide targeted generation; both contribute to an adaptive training pool."></a>
+          <figcaption>Mixed outcomes tell us where to optimize; persistent failures tell us where to expand. <a href="../assets/motivation.png">View full-size diagram</a></figcaption>
+        </figure>
+        <aside class="takeaway"><strong>The central question</strong><p>Can a teacher use rollout outcomes and failure feedback to tailor practice to a student's current abilities, helping it continually acquire knowledge and expand its competence boundary?</p></aside>
+      </section>
+      <section class="section method-section" id="method" aria-labelledby="method-title">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">The method</p>
+            <h2 id="method-title">A curriculum that evolves with the student.</h2>
+            <p>CASE combines competence-aware task selection with error-targeted task generation across successive rounds of adaptive on-policy post-training. Each round connects the student's current learning signal to the teacher's next set of verified tasks.</p>
+          </div>
+          <figure>
+            <a class="figure-link" href="../assets/workflow.png" aria-label="Open the CASE workflow diagram at full resolution"><img src="../assets/workflow.png" width="6430" height="2310" loading="lazy" decoding="async" alt="CASE workflow: select near-boundary tasks from the accumulated pool; use failure reports to generate and verify new tasks; train the student with GRPO; evaluate and select a checkpoint for the next round."></a>
+            <figcaption>The CASE loop: training pool construction, on-policy training and evaluation, and checkpoint selection for the next round. <a href="../assets/workflow.png">View full-size workflow</a></figcaption>
+          </figure>
+          <p class="method-summary">Learn from tasks at the student's current boundary. Use persistent failures to guide what comes next.</p>
+          <div class="method-grid">
+            <article><span class="method-label">Select</span><h3>Find informative practice</h3><p>Sample student rollouts over the accumulated task pool. Select tasks with mixed outcomes to concentrate practice at the student's current competence boundary.</p></article>
+            <article><span class="method-label">Generate</span><h3>Turn failures into new tasks</h3><p>Analyze recurring validation failures and pass error reports to the teacher. The teacher generates and verifies new tasks that address the student's learning needs.</p></article>
+            <article><span class="method-label">Train</span><h3>Learn from fresh rollouts</h3><p>Combine selected tasks with newly generated tasks. Update the student using fresh on-policy trajectories and group-relative advantages through GRPO.</p></article>
+            <article><span class="method-label">Evaluate</span><h3>Prepare the next round</h3><p>Evaluate the updated student to produce failure feedback and a performance signal. Select the next round's initial checkpoint and repeat with an updated task pool.</p></article>
+          </div>
+          <div class="protocol-note"><h3>Validation guides the curriculum</h3><p>APPS is used for training, while APPS test, LiveCodeBench (release_v6), and BigCodeBench support model selection. The nine out-of-domain benchmarks below are held outside the curriculum loop.</p></div>
+        </div>
+      </section>
+      <section class="section container" id="results" aria-labelledby="results-title">
+        <div class="section-heading">
+          <p class="eyebrow">Empirical results</p>
+          <h2 id="results-title">From code practice to broader reasoning.</h2>
+          <p>With <strong>Qwen-3.5-9B</strong> as the student and <strong>GPT-5.6 Sol, Claude Opus-5, or Kimi-K3</strong> as the teacher, CASE improved pass@1 on all nine out-of-domain benchmarks spanning code, math, and finance. The README reports a mean gain of <strong>7.64%</strong> over the base student.</p>
+        </div>
+        <dl class="highlights" aria-label="Experimental highlights">
+          <div><dt>9 / 9</dt><dd>Out-of-domain benchmarks improved</dd></div>
+          <div><dt>7.64%</dt><dd>Reported mean gain over the base student</dd></div>
+          <div><dt>3 domains</dt><dd>Code, math, and finance</dd></div>
+        </dl>
+        <div class="results-heading"><h3>Full experimental comparison</h3><p>pass@1 (%) · Higher is better</p></div>
+        <p class="table-description"><a href="#strategy-analysis">Compare the task-selection strategies and their ablation results</a></p>
+        <p id="table-description" class="table-description">Inference-only baselines, teacher models, and all CASE variants across 12 benchmarks. Scores are means over five independent runs. The paper reports standard deviations separately.</p>
+        <div class="table-toolbar">
+          <p id="table-help">Hover over a score to highlight its row and column. On touch screens, tap a cell. Use Tab to enter the table and arrow keys to explore.</p>
+          <label class="gain-control" hidden><input id="show-gains" type="checkbox" checked> Show gains vs. base</label>
+        </div>
+        <div class="table-scroll" role="region" aria-label="Full experimental results; scroll to explore all models and benchmarks" tabindex="0">
+          <table id="results-table" aria-describedby="table-description table-help table-note">
+            <caption class="sr-only">Pass@1 comparison of inference-only baselines, teacher models, and CASE variants. Mean over five independent runs.</caption>
+            <thead><tr><th scope="col" data-col="0">Model / variant</th>
+              <th scope="col" data-col="1" class="domain-start">APPS<span>Validation</span></th>
+              <th scope="col" data-col="2">LCB(v6)<span>Validation</span></th>
+              <th scope="col" data-col="3">BCB<span>Validation</span></th>
+              <th scope="col" data-col="4" class="domain-start">CodeCont.<span>Code</span></th>
+              <th scope="col" data-col="5" class="domain-start">GSM8K<span>Math</span></th>
+              <th scope="col" data-col="6">MATH500<span>Math</span></th>
+              <th scope="col" data-col="7">AIME25<span>Math</span></th>
+              <th scope="col" data-col="8">AIME24<span>Math</span></th>
+              <th scope="col" data-col="9">HMMT26<span>Math</span></th>
+              <th scope="col" data-col="10">HMMT25<span>Math</span></th>
+              <th scope="col" data-col="11" class="domain-start">FinReason<span>Finance</span></th>
+              <th scope="col" data-col="12">FinChain<span>Finance</span></th>
+            </tr></thead>
+            <tbody><tr class="table-group"><th colspan="13" scope="rowgroup">Inference only<span>Baselines and teacher models</span></th></tr>
+              <tr class="" data-result-row aria-label="GPT-oss-20B">
+                <th scope="row" data-col="0">GPT-oss-20B</th>
+                <td data-col="1" class="domain-start"><span class="score">70.21</span></td>
+                <td data-col="2"><span class="score">70.46</span></td>
+                <td data-col="3"><span class="score">42.04</span></td>
+                <td data-col="4" class="domain-start"><span class="score">50.94</span></td>
+                <td data-col="5" class="domain-start"><span class="score">95.42</span></td>
+                <td data-col="6"><span class="score">95.88</span></td>
+                <td data-col="7"><span class="score">72.67</span></td>
+                <td data-col="8"><span class="score">70.00</span></td>
+                <td data-col="9"><span class="score">41.21</span></td>
+                <td data-col="10"><span class="score">38.00</span></td>
+                <td data-col="11" class="domain-start"><span class="score">74.24</span></td>
+                <td data-col="12"><span class="score">79.29</span></td>
+              </tr>
+              <tr class="" data-result-row aria-label="GPT-oss-120B">
+                <th scope="row" data-col="0">GPT-oss-120B</th>
+                <td data-col="1" class="domain-start"><span class="score">79.34</span></td>
+                <td data-col="2"><span class="score">76.13</span></td>
+                <td data-col="3"><span class="score">38.68</span></td>
+                <td data-col="4" class="domain-start"><span class="score">60.51</span></td>
+                <td data-col="5" class="domain-start"><span class="score">96.12</span></td>
+                <td data-col="6"><span class="score">97.00</span></td>
+                <td data-col="7"><span class="score">80.67</span></td>
+                <td data-col="8"><span class="score">77.33</span></td>
+                <td data-col="9"><span class="score">57.58</span></td>
+                <td data-col="10"><span class="score">56.00</span></td>
+                <td data-col="11" class="domain-start"><span class="score">82.65</span></td>
+                <td data-col="12"><span class="score">83.54</span></td>
+              </tr>
+              <tr class="" data-result-row aria-label="Llama-4-Scout-17B-16E">
+                <th scope="row" data-col="0">Llama-4-Scout-17B-16E</th>
+                <td data-col="1" class="domain-start"><span class="score">51.28</span></td>
+                <td data-col="2"><span class="score">33.74</span></td>
+                <td data-col="3"><span class="score">37.28</span></td>
+                <td data-col="4" class="domain-start"><span class="score">36.23</span></td>
+                <td data-col="5" class="domain-start"><span class="score">83.05</span></td>
+                <td data-col="6"><span class="score">75.00</span></td>
+                <td data-col="7"><span class="score">26.67</span></td>
+                <td data-col="8"><span class="score">26.67</span></td>
+                <td data-col="9"><span class="score">12.12</span></td>
+                <td data-col="10"><span class="score">6.67</span></td>
+                <td data-col="11" class="domain-start"><span class="score">56.77</span></td>
+                <td data-col="12"><span class="score">57.26</span></td>
+              </tr>
+              <tr class="" data-result-row aria-label="Llama-3.3-70B-Instruct">
+                <th scope="row" data-col="0">Llama-3.3-70B-Instruct</th>
+                <td data-col="1" class="domain-start"><span class="score">36.18</span></td>
+                <td data-col="2"><span class="score">33.84</span></td>
+                <td data-col="3"><span class="score">33.84</span></td>
+                <td data-col="4" class="domain-start"><span class="score">28.43</span></td>
+                <td data-col="5" class="domain-start"><span class="score">84.26</span></td>
+                <td data-col="6"><span class="score">77.08</span></td>
+                <td data-col="7"><span class="score">4.67</span></td>
+                <td data-col="8"><span class="score">26.00</span></td>
+                <td data-col="9"><span class="score">4.24</span></td>
+                <td data-col="10"><span class="score">2.00</span></td>
+                <td data-col="11" class="domain-start"><span class="score">59.62</span></td>
+                <td data-col="12"><span class="score">60.28</span></td>
+              </tr>
+              <tr class="" data-result-row aria-label="Llama-3.1-8B-Instruct">
+                <th scope="row" data-col="0">Llama-3.1-8B-Instruct</th>
+                <td data-col="1" class="domain-start"><span class="score">9.75</span></td>
+                <td data-col="2"><span class="score">16.04</span></td>
+                <td data-col="3"><span class="score">23.19</span></td>
+                <td data-col="4" class="domain-start"><span class="score">6.96</span></td>
+                <td data-col="5" class="domain-start"><span class="score">84.17</span></td>
+                <td data-col="6"><span class="score">48.24</span></td>
+                <td data-col="7"><span class="score">0.00</span></td>
+                <td data-col="8"><span class="score">3.33</span></td>
+                <td data-col="9"><span class="score">1.82</span></td>
+                <td data-col="10"><span class="score">0.67</span></td>
+                <td data-col="11" class="domain-start"><span class="score">38.66</span></td>
+                <td data-col="12"><span class="score">35.52</span></td>
+              </tr>
+              <tr class="" data-result-row aria-label="Gemma-4-12B-it">
+                <th scope="row" data-col="0">Gemma-4-12B-it</th>
+                <td data-col="1" class="domain-start"><span class="score">49.12</span></td>
+                <td data-col="2"><span class="score">68.24</span></td>
+                <td data-col="3"><span class="score">37.47</span></td>
+                <td data-col="4" class="domain-start"><span class="score">35.07</span></td>
+                <td data-col="5" class="domain-start"><span class="score">95.01</span></td>
+                <td data-col="6"><span class="score">93.52</span></td>
+                <td data-col="7"><span class="score">62.00</span></td>
+                <td data-col="8"><span class="score">72.67</span></td>
+                <td data-col="9"><span class="score">43.03</span></td>
+                <td data-col="10"><span class="score">50.00</span></td>
+                <td data-col="11" class="domain-start"><span class="score">76.37</span></td>
+                <td data-col="12"><span class="score">65.48</span></td>
+              </tr>
+              <tr class="" data-result-row aria-label="Gemma-4-31B-it">
+                <th scope="row" data-col="0">Gemma-4-31B-it</th>
+                <td data-col="1" class="domain-start"><span class="score">87.14</span></td>
+                <td data-col="2"><span class="score">83.41</span></td>
+                <td data-col="3"><span class="score">41.23</span></td>
+                <td data-col="4" class="domain-start"><span class="score">74.28</span></td>
+                <td data-col="5" class="domain-start"><span class="score">95.88</span></td>
+                <td data-col="6"><span class="score">99.32</span></td>
+                <td data-col="7"><span class="score">90.67</span></td>
+                <td data-col="8"><span class="score">92.00</span></td>
+                <td data-col="9"><span class="score">79.39</span></td>
+                <td data-col="10"><span class="score">81.33</span></td>
+                <td data-col="11" class="domain-start"><span class="score">83.83</span></td>
+                <td data-col="12"><span class="score">84.23</span></td>
+              </tr>
+              <tr class="base-row" data-result-row aria-label="Qwen-3.5-9B (base)">
+                <th scope="row" data-col="0">Qwen-3.5-9B (base)</th>
+                <td data-col="1" class="domain-start"><span class="score">47.35</span></td>
+                <td data-col="2"><span class="score">54.31</span></td>
+                <td data-col="3"><span class="score">43.00</span></td>
+                <td data-col="4" class="domain-start"><span class="score">30.94</span></td>
+                <td data-col="5" class="domain-start"><span class="score">68.73</span></td>
+                <td data-col="6"><span class="score">86.12</span></td>
+                <td data-col="7"><span class="score">56.67</span></td>
+                <td data-col="8"><span class="score">63.33</span></td>
+                <td data-col="9"><span class="score">32.73</span></td>
+                <td data-col="10"><span class="score">46.67</span></td>
+                <td data-col="11" class="domain-start"><span class="score">84.23</span></td>
+                <td data-col="12"><span class="score">80.58</span></td>
+              </tr>
+              <tr class="" data-result-row aria-label="Claude Opus-5">
+                <th scope="row" data-col="0">Claude Opus-5</th>
+                <td data-col="1" class="domain-start"><span class="score">82.70</span></td>
+                <td data-col="2"><span class="score">74.20</span></td>
+                <td data-col="3"><span class="score">55.88</span></td>
+                <td data-col="4" class="domain-start"><span class="score">67.03</span></td>
+                <td data-col="5" class="domain-start"><span class="score">97.57</span></td>
+                <td data-col="6"><span class="score">99.20</span></td>
+                <td data-col="7"><span class="score">100.00</span></td>
+                <td data-col="8"><span class="score">100.00</span></td>
+                <td data-col="9"><span class="score">63.64</span></td>
+                <td data-col="10"><span class="score">70.00</span></td>
+                <td data-col="11" class="domain-start"><span class="score">86.01</span></td>
+                <td data-col="12"><span class="score">85.76</span></td>
+              </tr>
+              <tr class="" data-result-row aria-label="GPT-5.6 Sol">
+                <th scope="row" data-col="0">GPT-5.6 Sol</th>
+                <td data-col="1" class="domain-start"><span class="score">89.30</span></td>
+                <td data-col="2"><span class="score">87.68</span></td>
+                <td data-col="3"><span class="score">54.04</span></td>
+                <td data-col="4" class="domain-start"><span class="score">81.88</span></td>
+                <td data-col="5" class="domain-start"><span class="score">95.98</span></td>
+                <td data-col="6"><span class="score">98.80</span></td>
+                <td data-col="7"><span class="score">100.00</span></td>
+                <td data-col="8"><span class="score">100.00</span></td>
+                <td data-col="9"><span class="score">84.85</span></td>
+                <td data-col="10"><span class="score">86.67</span></td>
+                <td data-col="11" class="domain-start"><span class="score">92.23</span></td>
+                <td data-col="12"><span class="score">86.14</span></td>
+              </tr>
+              <tr class="" data-result-row aria-label="Kimi-K3">
+                <th scope="row" data-col="0">Kimi-K3</th>
+                <td data-col="1" class="domain-start"><span class="score">79.52</span></td>
+                <td data-col="2"><span class="score">74.50</span></td>
+                <td data-col="3"><span class="score">54.21</span></td>
+                <td data-col="4" class="domain-start"><span class="score">55.80</span></td>
+                <td data-col="5" class="domain-start"><span class="score">97.73</span></td>
+                <td data-col="6"><span class="score">98.60</span></td>
+                <td data-col="7"><span class="score">93.33</span></td>
+                <td data-col="8"><span class="score">93.33</span></td>
+                <td data-col="9"><span class="score">63.64</span></td>
+                <td data-col="10"><span class="score">76.67</span></td>
+                <td data-col="11" class="domain-start"><span class="score">90.39</span></td>
+                <td data-col="12"><span class="score">81.31</span></td>
+              </tr>
+            </tbody>
+            <tbody><tr class="table-group teacher-group"><th colspan="13" scope="rowgroup">CASE · Claude Opus-5 as teacher<span>APPS + Teacher</span></th></tr>
+              <tr class="" data-result-row aria-label="CASE with Claude Opus-5 · No Filtering">
+                <th scope="row" data-col="0">No Filtering</th>
+                <td data-col="1" class="domain-start"><span class="score">60.12</span><span class="score-gain positive" aria-label="+12.77 percentage points versus base">+12.77</span></td>
+                <td data-col="2"><span class="score">63.37</span><span class="score-gain positive" aria-label="+9.06 percentage points versus base">+9.06</span></td>
+                <td data-col="3"><span class="score">44.56</span><span class="score-gain positive" aria-label="+1.56 percentage points versus base">+1.56</span></td>
+                <td data-col="4" class="domain-start"><span class="score">41.29</span><span class="score-gain positive" aria-label="+10.35 percentage points versus base">+10.35</span></td>
+                <td data-col="5" class="domain-start"><span class="score">71.04</span><span class="score-gain positive" aria-label="+2.31 percentage points versus base">+2.31</span></td>
+                <td data-col="6"><span class="score">88.24</span><span class="score-gain positive" aria-label="+2.12 percentage points versus base">+2.12</span></td>
+                <td data-col="7"><span class="score">66.00</span><span class="score-gain positive" aria-label="+9.33 percentage points versus base">+9.33</span></td>
+                <td data-col="8"><span class="score">55.33</span><span class="score-gain negative" aria-label="-8.00 percentage points versus base">-8.00</span></td>
+                <td data-col="9"><span class="score">37.58</span><span class="score-gain positive" aria-label="+4.85 percentage points versus base">+4.85</span></td>
+                <td data-col="10"><span class="score">48.00</span><span class="score-gain positive" aria-label="+1.33 percentage points versus base">+1.33</span></td>
+                <td data-col="11" class="domain-start"><span class="score">86.56</span><span class="score-gain positive" aria-label="+2.33 percentage points versus base">+2.33</span></td>
+                <td data-col="12"><span class="score">81.61</span><span class="score-gain positive" aria-label="+1.03 percentage points versus base">+1.03</span></td>
+              </tr>
+              <tr class="" data-result-row aria-label="CASE with Claude Opus-5 · Keep All Wrong">
+                <th scope="row" data-col="0">Keep All Wrong</th>
+                <td data-col="1" class="domain-start"><span class="score">66.97</span><span class="score-gain positive" aria-label="+19.62 percentage points versus base">+19.62</span></td>
+                <td data-col="2"><span class="score">71.68</span><span class="score-gain positive" aria-label="+17.37 percentage points versus base">+17.37</span></td>
+                <td data-col="3"><span class="score">46.16</span><span class="score-gain positive" aria-label="+3.16 percentage points versus base">+3.16</span></td>
+                <td data-col="4" class="domain-start"><span class="score">40.58</span><span class="score-gain positive" aria-label="+9.64 percentage points versus base">+9.64</span></td>
+                <td data-col="5" class="domain-start"><span class="score">69.37</span><span class="score-gain positive" aria-label="+0.64 percentage points versus base">+0.64</span></td>
+                <td data-col="6"><span class="score">88.04</span><span class="score-gain positive" aria-label="+1.92 percentage points versus base">+1.92</span></td>
+                <td data-col="7"><span class="score">60.67</span><span class="score-gain positive" aria-label="+4.00 percentage points versus base">+4.00</span></td>
+                <td data-col="8"><span class="score">67.33</span><span class="score-gain positive" aria-label="+4.00 percentage points versus base">+4.00</span></td>
+                <td data-col="9"><span class="score">40.61</span><span class="score-gain positive" aria-label="+7.88 percentage points versus base">+7.88</span></td>
+                <td data-col="10"><span class="score">46.67</span><span class="score-gain neutral" aria-label="+0.00 percentage points versus base">+0.00</span></td>
+                <td data-col="11" class="domain-start"><span class="score">86.77</span><span class="score-gain positive" aria-label="+2.54 percentage points versus base">+2.54</span></td>
+                <td data-col="12"><span class="score">81.33</span><span class="score-gain positive" aria-label="+0.75 percentage points versus base">+0.75</span></td>
+              </tr>
+              <tr class="boundary-row" data-result-row aria-label="CASE with Claude Opus-5 · Boundary Selection">
+                <th scope="row" data-col="0">Boundary Selection</th>
+                <td data-col="1" class="domain-start"><span class="score">66.33</span><span class="score-gain positive" aria-label="+18.98 percentage points versus base">+18.98</span></td>
+                <td data-col="2"><span class="score">69.48</span><span class="score-gain positive" aria-label="+15.17 percentage points versus base">+15.17</span></td>
+                <td data-col="3"><span class="score">45.32</span><span class="score-gain positive" aria-label="+2.32 percentage points versus base">+2.32</span></td>
+                <td data-col="4" class="domain-start"><span class="score">43.91</span><span class="score-gain positive" aria-label="+12.97 percentage points versus base">+12.97</span></td>
+                <td data-col="5" class="domain-start"><span class="score">74.37</span><span class="score-gain positive" aria-label="+5.64 percentage points versus base">+5.64</span></td>
+                <td data-col="6"><span class="score">90.44</span><span class="score-gain positive" aria-label="+4.32 percentage points versus base">+4.32</span></td>
+                <td data-col="7"><span class="score">75.33</span><span class="score-gain positive" aria-label="+18.66 percentage points versus base">+18.66</span></td>
+                <td data-col="8"><span class="score">67.33</span><span class="score-gain positive" aria-label="+4.00 percentage points versus base">+4.00</span></td>
+                <td data-col="9"><span class="score">49.09</span><span class="score-gain positive" aria-label="+16.36 percentage points versus base">+16.36</span></td>
+                <td data-col="10"><span class="score">48.67</span><span class="score-gain positive" aria-label="+2.00 percentage points versus base">+2.00</span></td>
+                <td data-col="11" class="domain-start"><span class="score">86.92</span><span class="score-gain positive" aria-label="+2.69 percentage points versus base">+2.69</span></td>
+                <td data-col="12"><span class="score">82.37</span><span class="score-gain positive" aria-label="+1.79 percentage points versus base">+1.79</span></td>
+              </tr>
+            </tbody>
+            <tbody><tr class="table-group teacher-group"><th colspan="13" scope="rowgroup">CASE · GPT-5.6 Sol as teacher<span>APPS + Teacher</span></th></tr>
+              <tr class="" data-result-row aria-label="CASE with GPT-5.6 Sol · No Filtering">
+                <th scope="row" data-col="0">No Filtering</th>
+                <td data-col="1" class="domain-start"><span class="score">67.28</span><span class="score-gain positive" aria-label="+19.93 percentage points versus base">+19.93</span></td>
+                <td data-col="2"><span class="score">69.31</span><span class="score-gain positive" aria-label="+15.00 percentage points versus base">+15.00</span></td>
+                <td data-col="3"><span class="score">45.28</span><span class="score-gain positive" aria-label="+2.28 percentage points versus base">+2.28</span></td>
+                <td data-col="4" class="domain-start"><span class="score">41.59</span><span class="score-gain positive" aria-label="+10.65 percentage points versus base">+10.65</span></td>
+                <td data-col="5" class="domain-start"><span class="score">72.92</span><span class="score-gain positive" aria-label="+4.19 percentage points versus base">+4.19</span></td>
+                <td data-col="6"><span class="score">94.92</span><span class="score-gain positive" aria-label="+8.80 percentage points versus base">+8.80</span></td>
+                <td data-col="7"><span class="score">60.00</span><span class="score-gain positive" aria-label="+3.33 percentage points versus base">+3.33</span></td>
+                <td data-col="8"><span class="score">68.00</span><span class="score-gain positive" aria-label="+4.67 percentage points versus base">+4.67</span></td>
+                <td data-col="9"><span class="score">44.85</span><span class="score-gain positive" aria-label="+12.12 percentage points versus base">+12.12</span></td>
+                <td data-col="10"><span class="score">52.00</span><span class="score-gain positive" aria-label="+5.33 percentage points versus base">+5.33</span></td>
+                <td data-col="11" class="domain-start"><span class="score">86.53</span><span class="score-gain positive" aria-label="+2.30 percentage points versus base">+2.30</span></td>
+                <td data-col="12"><span class="score">82.62</span><span class="score-gain positive" aria-label="+2.04 percentage points versus base">+2.04</span></td>
+              </tr>
+              <tr class="" data-result-row aria-label="CASE with GPT-5.6 Sol · Keep All Wrong">
+                <th scope="row" data-col="0">Keep All Wrong</th>
+                <td data-col="1" class="domain-start"><span class="score">66.76</span><span class="score-gain positive" aria-label="+19.41 percentage points versus base">+19.41</span></td>
+                <td data-col="2"><span class="score">71.28</span><span class="score-gain positive" aria-label="+16.97 percentage points versus base">+16.97</span></td>
+                <td data-col="3"><span class="score">45.53</span><span class="score-gain positive" aria-label="+2.53 percentage points versus base">+2.53</span></td>
+                <td data-col="4" class="domain-start"><span class="score">41.74</span><span class="score-gain positive" aria-label="+10.80 percentage points versus base">+10.80</span></td>
+                <td data-col="5" class="domain-start"><span class="score">73.60</span><span class="score-gain positive" aria-label="+4.87 percentage points versus base">+4.87</span></td>
+                <td data-col="6"><span class="score">89.68</span><span class="score-gain positive" aria-label="+3.56 percentage points versus base">+3.56</span></td>
+                <td data-col="7"><span class="score">60.67</span><span class="score-gain positive" aria-label="+4.00 percentage points versus base">+4.00</span></td>
+                <td data-col="8"><span class="score">70.00</span><span class="score-gain positive" aria-label="+6.67 percentage points versus base">+6.67</span></td>
+                <td data-col="9"><span class="score">37.58</span><span class="score-gain positive" aria-label="+4.85 percentage points versus base">+4.85</span></td>
+                <td data-col="10"><span class="score">50.00</span><span class="score-gain positive" aria-label="+3.33 percentage points versus base">+3.33</span></td>
+                <td data-col="11" class="domain-start"><span class="score">87.53</span><span class="score-gain positive" aria-label="+3.30 percentage points versus base">+3.30</span></td>
+                <td data-col="12"><span class="score">81.97</span><span class="score-gain positive" aria-label="+1.39 percentage points versus base">+1.39</span></td>
+              </tr>
+              <tr class="boundary-row" data-result-row aria-label="CASE with GPT-5.6 Sol · Boundary Selection">
+                <th scope="row" data-col="0">Boundary Selection</th>
+                <td data-col="1" class="domain-start"><span class="score">68.75</span><span class="score-gain positive" aria-label="+21.40 percentage points versus base">+21.40</span></td>
+                <td data-col="2"><span class="score">72.36</span><span class="score-gain positive" aria-label="+18.05 percentage points versus base">+18.05</span></td>
+                <td data-col="3"><span class="score">45.96</span><span class="score-gain positive" aria-label="+2.96 percentage points versus base">+2.96</span></td>
+                <td data-col="4" class="domain-start"><span class="score">45.36</span><span class="score-gain positive" aria-label="+14.42 percentage points versus base">+14.42</span></td>
+                <td data-col="5" class="domain-start"><span class="score">74.77</span><span class="score-gain positive" aria-label="+6.04 percentage points versus base">+6.04</span></td>
+                <td data-col="6"><span class="score">88.76</span><span class="score-gain positive" aria-label="+2.64 percentage points versus base">+2.64</span></td>
+                <td data-col="7"><span class="score">64.67</span><span class="score-gain positive" aria-label="+8.00 percentage points versus base">+8.00</span></td>
+                <td data-col="8"><span class="score">72.00</span><span class="score-gain positive" aria-label="+8.67 percentage points versus base">+8.67</span></td>
+                <td data-col="9"><span class="score">46.67</span><span class="score-gain positive" aria-label="+13.94 percentage points versus base">+13.94</span></td>
+                <td data-col="10"><span class="score">56.67</span><span class="score-gain positive" aria-label="+10.00 percentage points versus base">+10.00</span></td>
+                <td data-col="11" class="domain-start"><span class="score">87.30</span><span class="score-gain positive" aria-label="+3.07 percentage points versus base">+3.07</span></td>
+                <td data-col="12"><span class="score">82.52</span><span class="score-gain positive" aria-label="+1.94 percentage points versus base">+1.94</span></td>
+              </tr>
+            </tbody>
+            <tbody><tr class="table-group teacher-group"><th colspan="13" scope="rowgroup">CASE · Kimi-K3 as teacher<span>APPS + Teacher</span></th></tr>
+              <tr class="" data-result-row aria-label="CASE with Kimi-K3 · No Filtering">
+                <th scope="row" data-col="0">No Filtering</th>
+                <td data-col="1" class="domain-start"><span class="score">64.59</span><span class="score-gain positive" aria-label="+17.24 percentage points versus base">+17.24</span></td>
+                <td data-col="2"><span class="score">69.19</span><span class="score-gain positive" aria-label="+14.88 percentage points versus base">+14.88</span></td>
+                <td data-col="3"><span class="score">45.12</span><span class="score-gain positive" aria-label="+2.12 percentage points versus base">+2.12</span></td>
+                <td data-col="4" class="domain-start"><span class="score">43.45</span><span class="score-gain positive" aria-label="+12.51 percentage points versus base">+12.51</span></td>
+                <td data-col="5" class="domain-start"><span class="score">76.09</span><span class="score-gain positive" aria-label="+7.36 percentage points versus base">+7.36</span></td>
+                <td data-col="6"><span class="score">91.84</span><span class="score-gain positive" aria-label="+5.72 percentage points versus base">+5.72</span></td>
+                <td data-col="7"><span class="score">62.00</span><span class="score-gain positive" aria-label="+5.33 percentage points versus base">+5.33</span></td>
+                <td data-col="8"><span class="score">72.67</span><span class="score-gain positive" aria-label="+9.34 percentage points versus base">+9.34</span></td>
+                <td data-col="9"><span class="score">43.03</span><span class="score-gain positive" aria-label="+10.30 percentage points versus base">+10.30</span></td>
+                <td data-col="10"><span class="score">52.67</span><span class="score-gain positive" aria-label="+6.00 percentage points versus base">+6.00</span></td>
+                <td data-col="11" class="domain-start"><span class="score">86.99</span><span class="score-gain positive" aria-label="+2.76 percentage points versus base">+2.76</span></td>
+                <td data-col="12"><span class="score">81.94</span><span class="score-gain positive" aria-label="+1.36 percentage points versus base">+1.36</span></td>
+              </tr>
+              <tr class="" data-result-row aria-label="CASE with Kimi-K3 · Keep All Wrong">
+                <th scope="row" data-col="0">Keep All Wrong</th>
+                <td data-col="1" class="domain-start"><span class="score">62.48</span><span class="score-gain positive" aria-label="+15.13 percentage points versus base">+15.13</span></td>
+                <td data-col="2"><span class="score">67.79</span><span class="score-gain positive" aria-label="+13.48 percentage points versus base">+13.48</span></td>
+                <td data-col="3"><span class="score">45.04</span><span class="score-gain positive" aria-label="+2.04 percentage points versus base">+2.04</span></td>
+                <td data-col="4" class="domain-start"><span class="score">41.30</span><span class="score-gain positive" aria-label="+10.36 percentage points versus base">+10.36</span></td>
+                <td data-col="5" class="domain-start"><span class="score">71.78</span><span class="score-gain positive" aria-label="+3.05 percentage points versus base">+3.05</span></td>
+                <td data-col="6"><span class="score">90.64</span><span class="score-gain positive" aria-label="+4.52 percentage points versus base">+4.52</span></td>
+                <td data-col="7"><span class="score">61.33</span><span class="score-gain positive" aria-label="+4.66 percentage points versus base">+4.66</span></td>
+                <td data-col="8"><span class="score">72.00</span><span class="score-gain positive" aria-label="+8.67 percentage points versus base">+8.67</span></td>
+                <td data-col="9"><span class="score">40.61</span><span class="score-gain positive" aria-label="+7.88 percentage points versus base">+7.88</span></td>
+                <td data-col="10"><span class="score">51.33</span><span class="score-gain positive" aria-label="+4.66 percentage points versus base">+4.66</span></td>
+                <td data-col="11" class="domain-start"><span class="score">86.80</span><span class="score-gain positive" aria-label="+2.57 percentage points versus base">+2.57</span></td>
+                <td data-col="12"><span class="score">81.67</span><span class="score-gain positive" aria-label="+1.09 percentage points versus base">+1.09</span></td>
+              </tr>
+              <tr class="boundary-row" data-result-row aria-label="CASE with Kimi-K3 · Boundary Selection">
+                <th scope="row" data-col="0">Boundary Selection</th>
+                <td data-col="1" class="domain-start"><span class="score">71.10</span><span class="score-gain positive" aria-label="+23.75 percentage points versus base">+23.75</span></td>
+                <td data-col="2"><span class="score">72.40</span><span class="score-gain positive" aria-label="+18.09 percentage points versus base">+18.09</span></td>
+                <td data-col="3"><span class="score">45.67</span><span class="score-gain positive" aria-label="+2.67 percentage points versus base">+2.67</span></td>
+                <td data-col="4" class="domain-start"><span class="score">47.10</span><span class="score-gain positive" aria-label="+16.16 percentage points versus base">+16.16</span></td>
+                <td data-col="5" class="domain-start"><span class="score">75.72</span><span class="score-gain positive" aria-label="+6.99 percentage points versus base">+6.99</span></td>
+                <td data-col="6"><span class="score">93.84</span><span class="score-gain positive" aria-label="+7.72 percentage points versus base">+7.72</span></td>
+                <td data-col="7"><span class="score">65.33</span><span class="score-gain positive" aria-label="+8.66 percentage points versus base">+8.66</span></td>
+                <td data-col="8"><span class="score">72.00</span><span class="score-gain positive" aria-label="+8.67 percentage points versus base">+8.67</span></td>
+                <td data-col="9"><span class="score">44.24</span><span class="score-gain positive" aria-label="+11.51 percentage points versus base">+11.51</span></td>
+                <td data-col="10"><span class="score">52.00</span><span class="score-gain positive" aria-label="+5.33 percentage points versus base">+5.33</span></td>
+                <td data-col="11" class="domain-start"><span class="score">87.75</span><span class="score-gain positive" aria-label="+3.52 percentage points versus base">+3.52</span></td>
+                <td data-col="12"><span class="score">82.46</span><span class="score-gain positive" aria-label="+1.88 percentage points versus base">+1.88</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p id="table-note" class="table-footnote">Gains are percentage-point differences from Qwen-3.5-9B (base), shown in green for increases and red for decreases. Boundary Selection variants are bold. APPS, LCB(v6), and BCB support in-loop validation; the remaining nine benchmarks are held outside the curriculum loop.</p>
+        <p class="table-footnote">Scroll horizontally for more benchmarks and vertically for all models. </p>
+        <section class="strategy-analysis" id="strategy-analysis" aria-labelledby="strategy-title">
+          <div class="section-heading">
+            <p class="eyebrow">Strategy analysis</p>
+            <h3 id="strategy-title">Which tasks should the student practice next?</h3>
+            <p>The three filtering strategies differ in how they use the student's rollout outcomes. The paper compares both the tasks they retain and the effect of adding teacher-generated practice.</p>
+          </div>
+
+          <article class="strategy-block" aria-labelledby="strategy-rules-title">
+            <h4 id="strategy-rules-title">What each filtering strategy keeps</h4>
+            <p>From round 1 onward, the student samples eight responses per task to estimate its current competence. No Filtering keeps the entire accumulated pool. Keep All Wrong removes tasks whose responses all succeed, but retains tasks with any failures. Boundary Selection keeps only tasks with both successful and unsuccessful responses.</p>
+            <div class="strategy-rules-layout">
+              <div class="strategy-table-scroll" role="region" aria-label="Task-selection rules; scroll horizontally on small screens" tabindex="0">
+                <table class="strategy-matrix">
+                  <caption class="sr-only">Which rollout outcomes are retained by each task-selection strategy</caption>
+                  <thead><tr><th scope="col">Student outcomes</th><th scope="col">No Filtering</th><th scope="col">Keep All Wrong</th><th scope="col">Boundary Selection</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">All pass <span>8 of 8 succeed</span></th><td>Keep</td><td class="strategy-drop">Drop</td><td class="strategy-drop">Drop</td></tr>
+                    <tr><th scope="row">Mixed outcomes <span>1–7 of 8 succeed</span></th><td>Keep</td><td>Keep</td><td class="strategy-focus">Keep</td></tr>
+                    <tr><th scope="row">All fail <span>0 of 8 succeed</span></th><td>Keep</td><td>Keep</td><td class="strategy-drop">Drop</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="strategy-note">These rules filter the accumulated pool. In generation-enabled rounds, verified teacher-generated tasks are then added to the selected tasks. Excluding all-fail tasks from direct selection does not discard their diagnostic value: recurring validation failures still guide new practice.</p>
+            </div>
+            <figure>
+              <a class="figure-link" href="../assets/strategy-filtering.png" data-preview-title="Task filtering and training-pool construction" aria-label="Preview the task-filtering strategy comparison"><img src="../assets/strategy-filtering.png" width="1470" height="270" loading="lazy" decoding="async" alt="Three filtering rules retain all tasks, non-mastered tasks, or mixed-outcome tasks respectively. A second comparison shows selected tasks alone versus selected tasks combined with teacher-generated tasks."></a>
+              <figcaption>Filtering determines which existing tasks are retained; generation supplies additional practice. <a href="https://arxiv.org/pdf/2612.06757#page=6">Source: paper, Figure 3</a>.</figcaption>
+            </figure>
+          </article>
+
+          <article class="strategy-block" aria-labelledby="strategy-dynamics-title">
+            <h4 id="strategy-dynamics-title">A smaller pool with a different learning signal</h4>
+            <p>By round 5, the pool-size comparison reports <strong>5,449</strong> tasks for No Filtering, <strong>3,069</strong> for Keep All Wrong, and <strong>1,357</strong> for Boundary Selection. The number of all-pass tasks grows from 1,487 in round 1 to 2,380 in round 5, so reassessing the pool progressively removes more already-mastered tasks. <a href="https://arxiv.org/pdf/2612.06757#page=6">Table 2 and Figure 4</a> document this change.</p>
+            <p>The trajectory experiment shows higher training rewards overall for Boundary Selection after warm-up. Its mean validation pass@1 across APPS, LCB, and BCB rises from <strong>53.77%</strong> in round 0 to <strong>62.03%</strong> in round 5. Improvement is not monotonic: the round-2 checkpoint is rejected after a regression, and training resumes from the previous best model.</p>
+            <figure>
+              <a class="figure-link" href="../assets/strategy-training-dynamics.png" data-preview-title="Validation and reward trajectories" aria-label="Preview validation and reward trajectories for the filtering strategies"><img src="../assets/strategy-training-dynamics.png" width="1470" height="306" loading="lazy" decoding="async" alt="Boundary Selection validation scores across six rounds, with round 2 marked as discarded, alongside training-reward curves for Boundary Selection, No Filtering, and Keep All Wrong."></a>
+              <figcaption>Validation performance and training rewards provide complementary views of the filtering strategies. These are in-loop measurements; the out-of-domain results are reported separately above. <a href="https://arxiv.org/pdf/2612.06757#page=6">Source: paper, Figure 5</a>.</figcaption>
+            </figure>
+          </article>
+
+          <article class="strategy-block" aria-labelledby="strategy-generation-title">
+            <h4 id="strategy-generation-title">What does error-targeted generation add?</h4>
+            <p>The generation ablation holds Boundary Selection fixed and compares no generation, untargeted generation, and error-targeted generation. Generation-enabled variants use GPT-5.6 Sol; targeted and untargeted generation add the same number of problems and use the same verification procedure. The difference is whether generation is conditioned on the student's error reports.</p>
+            <p>CodeContests pass@1 increases from <strong>39.49%</strong> without generation to <strong>40.94%</strong> with untargeted generation and <strong>45.36%</strong> with error targeting. AIME25 follows the same ordering: <strong>53.33%, 60.00%, and 64.67%</strong>. These comparisons support combining boundary practice with targeted curriculum expansion.</p>
+            <p class="strategy-note">The gains vary by benchmark. On MATH500, untargeted generation reaches 93.80%, compared with 88.76% for error-targeted generation. The full ablation also includes DAPO and shuffled error-report batches to examine adaptive sampling and alignment with the student's current weaknesses.</p>
+            <figure>
+              <a class="figure-link" href="../assets/strategy-generation-ablation.png" data-preview-title="Generation ablation: full experimental comparison" aria-label="Preview the full generation ablation table"><img src="../assets/strategy-generation-ablation.png" width="1470" height="501" loading="lazy" decoding="async" alt="The paper's full generation ablation table compares GRPO, DAPO, and CASE variants, including no generation, untargeted generation, error-targeted generation, and shuffled reports. Scores are mean pass@1 over five runs."></a>
+              <figcaption>The full ablation separates task selection, generated practice, error targeting, and report alignment. Scores are mean pass@1 over five runs. <a href="https://arxiv.org/pdf/2612.06757#page=8">Source: paper, Table 4</a>.</figcaption>
+            </figure>
+          </article>
+        </section>
+      </section>
+      <section class="resources-section" id="resources" aria-labelledby="resources-title">
+        <div class="container resources-layout">
+          <div><p class="eyebrow">Explore CASE</p><h2 id="resources-title">Read, reproduce, and build.</h2><p>Explore the paper for the full analysis, the repository for setup and training instructions, and Hugging Face for the model.</p></div>
+          <div class="resource-links">
+            <a href="https://arxiv.org/pdf/2612.06757"><strong>Research paper</strong><span>Method, experiments, and ablations · arXiv:2612.06757</span></a>
+            <a href="https://github.com/ElaineZhao92/CASE#5-quick-start"><strong>Code &amp; quick start</strong><span>Environment setup, datasets, and the teacher loop</span></a>
+            <a href="https://huggingface.co/ElaineZhao/CASE"><strong>Model on Hugging Face</strong><span>Explore the CASE model release</span></a>
+          </div>
+        </div>
+      </section>
+      <section class="section container citation-section" id="citation" aria-labelledby="citation-title">
+        <h2 id="citation-title">Citation</h2>
+        <p>BibTeX entry coming soon.</p>
+        <div class="citation-panel">
+          <div class="citation-toolbar">
+            <span>BibTeX</span>
+            <button class="button citation-copy" id="copy-citation" type="button" aria-label="Copy citation to clipboard" hidden>Copy</button>
+          </div>
+          <pre tabindex="0" aria-label="BibTeX citation"><code id="citation-text">TBD</code></pre>
+        </div>
+        <p id="citation-status" class="citation-status" role="status" aria-live="polite"></p>
+      </section>
     </main>
+    <footer class="container footer"><a class="wordmark" href="#top">CASE<span aria-hidden="true">.</span></a><p>Learning at and Beyond the Competence Boundary</p><a href="https://github.com/ElaineZhao92/CASE">GitHub</a></footer>
+    <dialog id="image-viewer" class="image-viewer" aria-label="Image preview">
+      <button id="image-viewer-close" type="button" aria-label="Close image preview" autofocus><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <img id="image-viewer-image" alt="">
+    </dialog>
   </body>
 </html>

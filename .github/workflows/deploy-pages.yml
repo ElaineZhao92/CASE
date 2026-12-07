@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'webpage/**'
+      - 'assets/**'
       - '.github/workflows/deploy-pages.yml'
   workflow_dispatch:
 
@@ -28,10 +29,26 @@ jobs:
         uses: actions/checkout@v6
       - name: Configure Pages
         uses: actions/configure-pages@v5
+      - name: Prepare website artifact
+        run: |
+          python3 - <<'PY'
+          import os
+          import shutil
+          from pathlib import Path
+
+          output = Path(os.environ['RUNNER_TEMP']) / 'case-pages'
+          output.mkdir(parents=True, exist_ok=True)
+          for name in ('index.html', 'styles.css', 'results.js', 'image-viewer.js', 'citation.js', '.nojekyll'):
+              shutil.copy2(Path('webpage') / name, output / name)
+          shutil.copytree('assets', output / 'assets', dirs_exist_ok=True)
+          # The published index is one level above its source location.
+          index = output / 'index.html'
+          index.write_text(index.read_text().replace('../assets/', 'assets/'))
+          PY
       - name: Upload webpage
         uses: actions/upload-pages-artifact@v4
         with:
-          path: webpage
+          path: ${{ runner.temp }}/case-pages
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
