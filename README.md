@@ -1,11 +1,6 @@
-<!-- <p align="center">
-  <img src="assets/dualtap_readme_banner.png" width="360" alt="DualTAP logo">
-  <img src="assets/privscreen_readme_banner.png" width="360" alt="PrivScreen logo">
-</p> -->
-
-<!-- <p align="center">
-  <img src="assets/p.png" width="95%" alt="PrivScreen">
-</p> -->
+<p align="center">
+  <img src="assets/title-banner.svg" width="100%" alt="CASE: Learning at and Beyond the Competence Boundary. Select informative tasks at the boundary and generate targeted tasks beyond it.">
+</p>
 
 <h1 align="center">Learning at and Beyond the Competence Boundary for On-Policy Post-Training</h1>
 
@@ -46,7 +41,20 @@
 
 ---
 
-### 1. What is the Competence Boundary of LLM?
+| **Boundary-aware** task selection | **Failure-guided** task generation | **Adaptive** on-policy training | **3** teacher models | **9** out-of-domain benchmarks |
+|:---:|:---:|:---:|:---:|:---:|
+| Learn from mixed rollout outcomes | Generate and verify tasks targeting recurring failures | Refine the curriculum across GRPO rounds | GPT-5.6 Sol · Claude Opus-5 · Kimi-K3 | Improved pass@1 across code, math, and finance |
+
+<p align="center">
+  <a href="#1-what-is-the-competence-boundary-of-llm"><strong>Motivation</strong></a> ·
+  <a href="#2-how-can-a-teacher-guide-a-students-learning"><strong>Method</strong></a> ·
+  <a href="#3-empirical-results"><strong>Results</strong></a> ·
+  <a href="#4-repository-structure"><strong>Code</strong></a> ·
+  <a href="#5-quick-start"><strong>Quick Start</strong></a> ·
+  <a href="#7-citation"><strong>Citation</strong></a>
+</p>
+
+## 1. What is the Competence Boundary of LLM?
 
 Our motivation comes from GRPO's group-relative advantages vanishing when all rollouts for a task either pass or fail. We characterize an LLM's **empirical competence boundary** through tasks with mixed outcomes, where successful and unsuccessful responses provide an informative learning signal. If we can estimate this boundary from rollout outcomes and ask a teacher to generate tasks tailored to the student's current abilities, could the student continually acquire new knowledge and expand its competence boundary?
 
@@ -54,7 +62,7 @@ Our motivation comes from GRPO's group-relative advantages vanishing when all ro
 
 *Mixed-outcome tasks provide GRPO learning signals at the competence boundary, while persistent failures guide targeted task generation beyond it.*
 
-### 2. How Can a Teacher Guide a Student's Learning?
+## 2. How Can a Teacher Guide a Student's Learning?
 
 In **CASE**, the teacher guides the student's practice across successive rounds of adaptive on-policy post-training. The student's rollout outcomes identify informative tasks in the accumulated pool, and reports of its recurring validation failures guide the teacher in generating new and verified tasks. The student then trains on the combined pool using fresh on-policy trajectories and GRPO. After training, evaluation provides failure feedback for the next round of task generation and a performance signal for selecting the next round's initial checkpoint.
 
@@ -62,7 +70,7 @@ In **CASE**, the teacher guides the student's practice across successive rounds 
 
 
 
-### 3. Empirical Results
+## 3. Empirical Results
 
 
 With *Qwen-3.5-9B* as the student and *GPT-5.6 Sol, Claude Opus-5, Kimi-K3* as the teacher, CASE improved pass@1 on all **nine** out-of-domain benchmarks. The mean gain over the base student was 7.64%. These code, math, and finance benchmarks were held outside the curriculum loop.
@@ -73,7 +81,7 @@ Scores are pass@1 (%). The paper also compares teacher models and isolates the e
 
 
 
-### 4. Repository Structure
+## 4. Repository Structure
 
 ```text
 CASE/
@@ -101,7 +109,7 @@ CASE/
 
 Prepared datasets, model weights, and experiment artifacts go under `workdir/`, runtime logs go under `logs/`.
 
-### 5. Quick Start
+## 5. Quick Start
 
 Run the following from the repository root on a CUDA-capable Linux server.
 
@@ -166,7 +174,7 @@ conda create -y -n claude_sdk python=3.11 pip
 conda run -n claude_sdk python -m pip install claude-agent-sdk
 ```
 
-### 6. Run Scripts
+## 6. Run Scripts
 
 **6.1 Launch Round 0**
 
@@ -204,4 +212,4 @@ Supervise the manually launched round 0 and continue the teacher loop for experi
 The teacher skill specifies running the monitor through Claude Code's `Monitor` tool so its output becomes notifications. The script checks round artifacts and emits `NEED_ANALYSIS`, `NEED_PROBLEMS`, or `NEED_LAUNCH`; Claude Code handles these events to analyze failures, author and verify problems, and launch training. Running the script alone only emits events. `MAX_ROUND=6` covers rounds 00–05. Keep the Claude Code session running until `DONE`.
 
 
-### 7. Citation
+## 7. Citation

@@ -7,7 +7,7 @@
   let opener;
   let outsidePointerDown = false;
 
-  document.querySelectorAll('a[href$=".png"]').forEach(link => {
+  document.querySelectorAll('[data-preview-src], a[href$=".png"], a[href$=".svg"]').forEach(link => {
     link.setAttribute('aria-haspopup', 'dialog');
     link.setAttribute('aria-controls', viewer.id);
     link.addEventListener('click', event => {
@@ -15,10 +15,10 @@
       event.preventDefault();
       opener = link;
       const figure = link.closest('figure');
-      const thumbnail = figure?.querySelector('img');
+      const thumbnail = link.querySelector('img') || figure?.querySelector('img');
       viewer.setAttribute('aria-label', link.dataset.previewTitle || figure?.closest('section')?.querySelector('h2')?.textContent || 'Experimental results');
       image.alt = thumbnail?.alt || 'Full experimental results comparing inference-only models and CASE variants across twelve benchmarks.';
-      image.src = link.href;
+      image.src = link.dataset.previewSrc || link.href;
       document.documentElement.classList.add('image-viewer-open');
       viewer.showModal();
       close.focus({ preventScroll: true });

@@ -4,11 +4,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="CASE: Learning at and Beyond the Competence Boundary for On-Policy Post-Training. Explore the method, adaptive teacher–student workflow, and results across code, math, and finance.">
-    <meta name="theme-color" content="#6554c0">
+    <meta name="theme-color" content="#b85b20">
     <title>CASE | Learning at and Beyond the Competence Boundary</title>
     <link rel="stylesheet" href="styles.css">
     <script src="results.js" defer></script>
-    <script src="image-viewer.js" defer></script>
+    <script src="image-viewer.js?v=2" defer></script>
     <script src="citation.js" defer></script>
   </head>
   <body>
@@ -27,9 +27,10 @@
     </header>
     <main id="main">
       <section class="hero container" id="top" aria-labelledby="project-title">
-        <p class="eyebrow">Adaptive on-policy post-training</p>
-        <p class="project-name">CASE</p>
-        <h1 id="project-title">Learning at and Beyond the<br class="desktop-break"> <span>Competence Boundary</span><br class="desktop-break"> for On-Policy Post-Training</h1>
+        <button class="title-banner" type="button" data-preview-src="../assets/title-banner.svg" data-preview-title="CASE: Learning at and Beyond the Competence Boundary" aria-label="Preview the CASE title banner" aria-haspopup="dialog" aria-controls="image-viewer">
+          <img src="../assets/title-banner.svg" width="1600" height="560" fetchpriority="high" alt="CASE: select informative tasks at the competence boundary and generate targeted tasks beyond it through adaptive on-policy post-training.">
+        </button>
+        <h1 id="project-title" class="sr-only">Learning at and Beyond the Competence Boundary for On-Policy Post-Training</h1>
         <p class="authors">
           <a href="https://elainezhao92.github.io/">Yilei Zhao</a><sup>1</sup><span class="separator">·</span>
           Wentao Zhang<sup>1</sup><span class="separator">·</span>
@@ -92,7 +93,7 @@
         <dl class="highlights" aria-label="Experimental highlights">
           <div><dt>9 / 9</dt><dd>Out-of-domain benchmarks improved</dd></div>
           <div><dt>7.64%</dt><dd>Reported mean gain over the base student</dd></div>
-          <div><dt>3 domains</dt><dd>Code, math, and finance</dd></div>
+          <div><dt>3 Domains</dt><dd>Code, math, and finance</dd></div>
         </dl>
         <div class="results-heading"><h3>Full experimental comparison</h3><p>pass@1 (%) · Higher is better</p></div>
         <p class="table-description"><a href="#strategy-analysis">Compare the task-selection strategies and their ablation results</a></p>

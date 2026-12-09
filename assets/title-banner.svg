@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="560" viewBox="0 0 1600 560" role="img" aria-labelledby="title desc">
+  <title id="title">CASE — Learning at and Beyond the Competence Boundary</title>
+  <desc id="desc">Adaptive on-policy post-training: select informative tasks at the student's competence boundary, use recurring failures to guide teacher-generated tasks beyond it, and refine the curriculum across training rounds. Concentric contours illustrate the expanding boundary conceptually.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1">
+      <stop stop-color="#ffffff"/><stop offset="0.55" stop-color="#fffaf5"/><stop offset="1" stop-color="#fff1e4"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#f4ad68" stop-opacity="0.23"/><stop offset="1" stop-color="#f4ad68" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="frontier" x2="1" y2="1">
+      <stop stop-color="#f6af5f"/><stop offset="0.5" stop-color="#ef8536"/><stop offset="1" stop-color="#dd6b26"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#bd9777" stroke-opacity="0.07"/>
+    </pattern>
+    <clipPath id="frame"><rect width="1600" height="560" rx="30"/></clipPath>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#c97438"/>
+    </marker>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1600" height="560" fill="url(#background)"/>
+    <rect width="1600" height="560" fill="url(#grid)"/>
+    <ellipse cx="1120" cy="270" rx="520" ry="460" fill="url(#glow)"/>
+    <path d="M0 520C270 425 510 580 830 490S1300 445 1600 470V560H0Z" fill="#f9e5d2" opacity="0.35"/>
+  </g>
+  <rect x="0.75" y="0.75" width="1598.5" height="558.5" rx="30" fill="none" stroke="#eaded2" stroke-width="1.5"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="86" y="92" fill="#a75525" font-size="19" font-weight="700" letter-spacing="4">ADAPTIVE ON-POLICY POST-TRAINING</text>
+    <text x="80" y="224" fill="#382c26" font-size="116" font-weight="700" letter-spacing="-4">CASE<tspan fill="#ed893d">.</tspan></text>
+    <g fill="#51443c" font-size="34">
+      <text x="86" y="291">Learning at and Beyond</text>
+      <text x="86" y="337">the Competence Boundary</text>
+    </g>
+    <text x="87" y="390" fill="#786b62" font-size="21">Select at the boundary. Generate beyond it.</text>
+    <g font-size="17" font-weight="700">
+      <rect x="86" y="436" width="220" height="44" rx="22" fill="#fff2e3" stroke="#efc39b"/>
+      <circle cx="109" cy="458" r="5" fill="#ec8b40"/>
+      <text x="124" y="464" fill="#8c491f">Boundary selection</text>
+      <rect x="320" y="436" width="232" height="44" rx="22" fill="#fff7ee" stroke="#e7c5a6"/>
+      <circle cx="343" cy="458" r="5" fill="#c97438"/>
+      <text x="358" y="464" fill="#8a512b">Targeted generation</text>
+      <rect x="566" y="436" width="170" height="44" rx="22" fill="#ffffff" stroke="#dfd2c6"/>
+      <text x="651" y="464" text-anchor="middle" fill="#66574d">GRPO training</text>
+    </g>
+
+    <!-- Conceptual task space: current competence and outward expansion. -->
+    <g transform="translate(1118 281)">
+      <ellipse rx="225" ry="190" transform="rotate(-18)" fill="#dd6b26" fill-opacity="0.025" stroke="#c97438" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="5 10"/>
+      <ellipse rx="169" ry="142" transform="rotate(-18)" fill="#ef9c51" fill-opacity="0.06" stroke="url(#frontier)" stroke-width="3"/>
+      <ellipse rx="103" ry="86" transform="rotate(-18)" fill="#d7965f" fill-opacity="0.04" stroke="#d7965f" stroke-opacity="0.22" stroke-width="1.5"/>
+      <g fill="#c58c61" opacity="0.5">
+        <circle cx="-66" cy="-32" r="4"/><circle cx="-41" cy="51" r="5"/>
+        <circle cx="44" cy="-48" r="4"/><circle cx="68" cy="35" r="4"/>
+        <circle cx="-18" cy="-60" r="3"/><circle cx="16" cy="62" r="3"/>
+      </g>
+      <rect x="-66" y="-27" width="132" height="54" rx="27" fill="#ffffff" stroke="#e5b98e"/>
+      <text y="7" text-anchor="middle" fill="#85502c" font-size="20" font-weight="700">STUDENT</text>
+      <g fill="#ee9349" stroke="#fff7ee" stroke-width="4">
+        <circle cx="-156" cy="-36" r="9"/><circle cx="-92" cy="-111" r="9"/>
+        <circle cx="81" cy="-132" r="9"/><circle cx="155" cy="27" r="9"/>
+        <circle cx="60" cy="129" r="9"/><circle cx="-104" cy="120" r="9"/>
+      </g>
+      <path d="M119-97Q146-123 176-130" fill="none" stroke="#c97438" stroke-width="2.5" marker-end="url(#arrow)"/>
+      <path d="M130 85Q160 98 178 124" fill="none" stroke="#c97438" stroke-width="2.5" marker-end="url(#arrow)"/>
+      <g fill="#c97438" stroke="#fff7ee" stroke-width="3">
+        <path d="M197-151l8 8-8 8-8-8Z"/>
+        <path d="M207 39l8 8-8 8-8-8Z"/>
+        <path d="M181 139l8 8-8 8-8-8Z"/>
+        <path d="M-36-184l8 8-8 8-8-8Z"/>
+      </g>
+    </g>
+
+    <path d="M1014 401L963 435H838" fill="none" stroke="#db8b4d" stroke-opacity="0.65" stroke-width="1.5"/>
+    <text x="838" y="462" fill="#9a5529" font-size="18" font-weight="700">Select informative tasks</text>
+    <path d="M1315 138L1360 112H1504" fill="none" stroke="#c97438" stroke-opacity="0.65" stroke-width="1.5"/>
+    <text x="1504" y="83" text-anchor="end" fill="#9a5529" font-size="18" font-weight="700">Generate beyond</text>
+    <text x="1504" y="104" text-anchor="end" fill="#87715f" font-size="15">Teacher-guided tasks</text>
+
+    <g font-size="15" fill="#7f6e61">
+      <circle cx="1010" cy="514" r="4" fill="#db8b4d"/>
+      <text x="1022" y="519">Current boundary</text>
+      <path d="M1183 514h25" stroke="#c97438" stroke-width="2" stroke-dasharray="4 4"/>
+      <text x="1218" y="519">Expanding competence</text>
+    </g>
+  </g>
+</svg>

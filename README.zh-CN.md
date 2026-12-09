@@ -1,11 +1,6 @@
-<!-- <p align="center">
-  <img src="assets/dualtap_readme_banner.png" width="360" alt="DualTAP logo">
-  <img src="assets/privscreen_readme_banner.png" width="360" alt="PrivScreen logo">
-</p> -->
-
-<!-- <p align="center">
-  <img src="assets/p.png" width="95%" alt="PrivScreen">
-</p> -->
+<p align="center">
+  <img src="assets/title-banner.svg" width="100%" alt="CASE：在能力边界及其之外学习。在边界处选择有效任务，并在边界之外定向生成新任务。">
+</p>
 
 <h1 align="center">Learning at and Beyond the Competence Boundary for On-Policy Post-Training</h1>
 
@@ -46,7 +41,20 @@
 
 ---
 
-### 1. 什么是大语言模型的能力边界？
+| **能力边界感知**的任务选择 | **失败反馈引导**的任务生成 | **自适应**同策略训练 | **3** 个教师模型 | **9** 个分布外基准 |
+|:---:|:---:|:---:|:---:|:---:|
+| 从成功与失败并存的采样结果中学习 | 针对反复出现的失败生成并验证任务 | 在多轮 GRPO 训练中动态调整课程 | GPT-5.6 Sol · Claude Opus-5 · Kimi-K3 | 代码、数学和金融基准的 pass@1 均提升 |
+
+<p align="center">
+  <a href="#1-什么是大语言模型的能力边界"><strong>动机</strong></a> ·
+  <a href="#2-教师模型如何引导学生模型学习"><strong>方法</strong></a> ·
+  <a href="#3-实验结果"><strong>结果</strong></a> ·
+  <a href="#4-仓库结构"><strong>代码</strong></a> ·
+  <a href="#5-快速开始"><strong>部署</strong></a> ·
+  <a href="#7-引用"><strong>引用</strong></a>
+</p>
+
+## 1. 什么是大语言模型的能力边界？
 
 我们的研究动机来自 GRPO 的训练现象：当同一任务的所有采样回答全部成功或全部失败时，组内相对优势会消失。我们通过采样结果中既有成功也有失败的任务，来刻画大语言模型的**经验能力边界**，这些任务中的成功与失败回答能够提供有效的学习信号。如果采样结果能估计出边界，并让教师模型生成适合学生模型当前能力的任务，学生模型能否持续获取新知识，拓展自身的能力边界？
 
@@ -54,7 +62,7 @@
 
 *成功与失败并存的任务在能力的边界处为 GRPO 提供学习信号，而持续失败的任务则为边界外的定向任务生成提供依据。*
 
-### 2. 教师模型如何引导学生模型学习？
+## 2. 教师模型如何引导学生模型学习？
 
 在本文方法 **CASE** 中，教师模型通过多轮自适应同策略后训练，引导学生模型练习。我们根据学生模型的采样结果，从累积任务池中筛选出能够提供有效学习信号的任务，并利用验证过程中反复出现的错题，生成错因报告，并引导教师模型据此生成和验证新任务。随后，学生模型在合并后的任务池上，使用新采样的同策略轨迹和 GRPO 进行训练。训练后的评估既为下一轮任务生成提供失败反馈，也为选择下一轮的初始检查点提供性能依据。
 
@@ -62,7 +70,7 @@
 
 
 
-### 3. 实验结果
+## 3. 实验结果
 
 
 以 *Qwen-3.5-9B* 为学生模型，分别以 *GPT-5.6 Sol、Claude Opus-5、Kimi-K3* 为教师模型，CASE 全部 **9 个**OOD基准上均提升了 pass@1，相较于基础学生模型的平均增益为 7.64%。这些代码、数学和金融基准均未纳入课程训练循环，是完全的OOD数据集。
@@ -73,7 +81,7 @@
 
 
 
-### 4. 仓库结构
+## 4. 仓库结构
 
 ```text
 CASE/
@@ -101,7 +109,7 @@ CASE/
 
 准备好的数据集、模型权重和实验产物存储在 `workdir/` 下，运行日志存储在 `logs/` 下。
 
-### 5. 快速开始
+## 5. 快速开始
 
 请在支持 CUDA 的 Linux 服务器上，从仓库根目录执行以下操作。
 
@@ -166,7 +174,7 @@ conda create -y -n claude_sdk python=3.11 pip
 conda run -n claude_sdk python -m pip install claude-agent-sdk
 ```
 
-### 6. 运行脚本
+## 6. 运行脚本
 
 **6.1 启动第 0 轮**
 
@@ -204,4 +212,4 @@ Supervise the manually launched round 0 and continue the teacher loop for experi
 教师技能要求通过 Claude Code 的 `Monitor` 工具运行监控脚本，使脚本输出转为通知。脚本检查各轮产物并发出 `NEED_ANALYSIS`、`NEED_PROBLEMS` 或 `NEED_LAUNCH` 事件；Claude Code 处理这些事件，分析失败、生成并验证题目，以及启动训练。单独运行脚本只会发出事件。`MAX_ROUND=6` 对应第 00–05 轮。请保持 Claude Code 会话运行，直到收到 `DONE`。
 
 
-### 7. 引用
+## 7. 引用
