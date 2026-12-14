@@ -14,7 +14,7 @@ The full HTML results table contains 11 inference-only models and 9 CASE variant
 
 To preview locally, run `python3 -m http.server 8000` from the repository root and open `http://localhost:8000/webpage/`.
 
-The Citation section currently contains `TBD`. Replace the text inside `<code id="citation-text">` in `index.html` with the final BibTeX and update the introductory sentence when it is available. `citation.js` copies the displayed text, including its line breaks, and reports success or failure. No JavaScript change is needed when replacing the placeholder.
+Keep the BibTeX inside `<code id="citation-text">` in `index.html` in sync with the citation in `../README.md` and `../README.zh-CN.md`. `citation.js` copies the displayed text, including its line breaks, and reports success or failure.
 
 To deploy after pushing this folder to GitHub:
 

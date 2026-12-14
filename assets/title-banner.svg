@@ -25,7 +25,6 @@
     <ellipse cx="1120" cy="270" rx="520" ry="460" fill="url(#glow)"/>
     <path d="M0 520C270 425 510 580 830 490S1300 445 1600 470V560H0Z" fill="#f9e5d2" opacity="0.35"/>
   </g>
-  <rect x="0.75" y="0.75" width="1598.5" height="558.5" rx="30" fill="none" stroke="#eaded2" stroke-width="1.5"/>
   <g font-family="Arial, Helvetica, sans-serif">
     <text x="86" y="92" fill="#a75525" font-size="19" font-weight="700" letter-spacing="4">ADAPTIVE ON-POLICY POST-TRAINING</text>
     <text x="80" y="224" fill="#382c26" font-size="116" font-weight="700" letter-spacing="-4">CASE<tspan fill="#ed893d">.</tspan></text>

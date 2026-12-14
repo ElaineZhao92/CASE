@@ -213,3 +213,11 @@ Supervise the manually launched round 0 and continue the teacher loop for experi
 
 
 ## 7. 引用
+```bibtex
+@article{zhao2026learning,
+  title={Learning at and Beyond the Competence Boundary for On-Policy Post-Training},
+  author={Zhao, Yilei and Zhang, Wentao and Wang, Xuan and Xiao, Lei and Lim, Wei Yang Bryan},
+  journal={arXiv preprint arXiv:2612.06757},
+  year={2026}
+}
+```

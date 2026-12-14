@@ -213,3 +213,12 @@ The teacher skill specifies running the monitor through Claude Code's `Monitor` 
 
 
 ## 7. Citation
+
+```bibtex
+@article{zhao2026learning,
+  title={Learning at and Beyond the Competence Boundary for On-Policy Post-Training},
+  author={Zhao, Yilei and Zhang, Wentao and Wang, Xuan and Xiao, Lei and Lim, Wei Yang Bryan},
+  journal={arXiv preprint arXiv:2612.06757},
+  year={2026}
+}
+```
